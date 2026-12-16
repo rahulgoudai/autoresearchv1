@@ -1,0 +1,15 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+data/
+checkpoints/
+api_usage.json
+results.csv
+hpo_results.csv
+hpo_summary.json
+progress.png
+report.md
+hpo_smoke/
+fake_run/
