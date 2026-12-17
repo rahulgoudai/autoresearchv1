@@ -1,0 +1,160 @@
+{
+  "baseline": {
+    "config": {
+      "learning_rate": 0.001,
+      "batch_size": 64,
+      "optimizer": "adam",
+      "num_filters": 16,
+      "dropout": 0.0
+    },
+    "seed_val_accs": [
+      89.17,
+      88.73,
+      88.88
+    ],
+    "avg_val_acc": 88.9267,
+    "seed_train_accs": [
+      97.51,
+      96.73,
+      95.83
+    ],
+    "avg_train_acc": 96.69,
+    "avg_train_val_gap": 7.7633,
+    "param_count": 206922,
+    "run_time_sec": 34.86
+  },
+  "stage1_best": {
+    "config": {
+      "learning_rate": 0.001,
+      "batch_size": 128,
+      "optimizer": "adamw",
+      "num_filters": 64,
+      "dropout": 0.0
+    },
+    "best_trial_number": 2,
+    "single_seed_val_acc": 89.71,
+    "seed_val_accs": [
+      89.71,
+      89.89,
+      89.24
+    ],
+    "avg_val_acc": 89.6133,
+    "seed_train_accs": [
+      98.35,
+      98.97,
+      98.66
+    ],
+    "avg_train_acc": 98.66,
+    "avg_train_val_gap": 9.0467,
+    "param_count": 878730,
+    "run_time_sec": 71.57
+  },
+  "target_val_acc": 91.5,
+  "reached_target": false,
+  "beat_baseline": true,
+  "total_trials": 25,
+  "completed_trials": 9,
+  "pruned_trials": 16,
+  "param_importances": {
+    "num_filters": 0.3101,
+    "batch_size": 0.277,
+    "dropout": 0.277,
+    "learning_rate": 0.0804,
+    "optimizer": 0.0553
+  },
+  "param_importances_note": "computed",
+  "top_3_trials": [
+    {
+      "trial_number": 2,
+      "params": {
+        "learning_rate": 0.001,
+        "batch_size": 128,
+        "optimizer": "adamw",
+        "num_filters": 64,
+        "dropout": 0.0
+      },
+      "val_acc": 89.71,
+      "train_acc": 98.35,
+      "train_val_gap": 8.64,
+      "param_count": 878730,
+      "run_time_sec": 30.1557
+    },
+    {
+      "trial_number": 10,
+      "params": {
+        "learning_rate": 0.001,
+        "batch_size": 128,
+        "optimizer": "adamw",
+        "num_filters": 64,
+        "dropout": 0.0
+      },
+      "val_acc": 89.71,
+      "train_acc": 98.35,
+      "train_val_gap": 8.64,
+      "param_count": 878730,
+      "run_time_sec": 30.0873
+    },
+    {
+      "trial_number": 11,
+      "params": {
+        "learning_rate": 0.001,
+        "batch_size": 128,
+        "optimizer": "adamw",
+        "num_filters": 64,
+        "dropout": 0.0
+      },
+      "val_acc": 89.71,
+      "train_acc": 98.35,
+      "train_val_gap": 8.64,
+      "param_count": 878730,
+      "run_time_sec": 30.1799
+    }
+  ],
+  "bottom_3_trials": [
+    {
+      "trial_number": 3,
+      "params": {
+        "learning_rate": 0.0003,
+        "batch_size": 64,
+        "optimizer": "sgd",
+        "num_filters": 16,
+        "dropout": 0.25
+      },
+      "val_acc": 75.32,
+      "train_acc": 76.06,
+      "train_val_gap": 0.74,
+      "param_count": 206922,
+      "run_time_sec": 15.312
+    },
+    {
+      "trial_number": 1,
+      "params": {
+        "learning_rate": 0.001,
+        "batch_size": 256,
+        "optimizer": "adamw",
+        "num_filters": 8,
+        "dropout": 0.25
+      },
+      "val_acc": 86.78,
+      "train_acc": 88.25,
+      "train_val_gap": 1.47,
+      "param_count": 103018,
+      "run_time_sec": 11.1898
+    },
+    {
+      "trial_number": 4,
+      "params": {
+        "learning_rate": 0.01,
+        "batch_size": 64,
+        "optimizer": "sgd",
+        "num_filters": 16,
+        "dropout": 0.1
+      },
+      "val_acc": 88.95,
+      "train_acc": 94.29,
+      "train_val_gap": 5.34,
+      "param_count": 206922,
+      "run_time_sec": 15.339
+    }
+  ]
+}
