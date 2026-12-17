@@ -12,25 +12,41 @@ def get_batch_size():
     return BATCH_SIZE
 
 
-class EnhancedCNN(nn.Module):
+class ResidualBlock(nn.Module):
+    def __init__(self, channels):
+        super().__init__()
+        self.conv1 = nn.Conv2d(channels, channels, kernel_size=3, padding=1)
+        self.bn1 = nn.BatchNorm2d(channels)
+        self.relu = nn.ReLU()
+        self.conv2 = nn.Conv2d(channels, channels, kernel_size=3, padding=1)
+        self.bn2 = nn.BatchNorm2d(channels)
+
+    def forward(self, x):
+        residual = x
+        out = self.relu(self.bn1(self.conv1(x)))
+        out = self.bn2(self.conv2(out))
+        return self.relu(out + residual)
+
+
+class ResNetCNN(nn.Module):
     def __init__(self, num_filters=NUM_FILTERS, dropout=DROPOUT, num_classes=10):
         super().__init__()
-        self.features = nn.Sequential(
+        self.stem = nn.Sequential(
             nn.Conv2d(1, num_filters, kernel_size=3, padding=1),
             nn.BatchNorm2d(num_filters),
-            nn.ReLU(),
-            nn.Conv2d(num_filters, num_filters, kernel_size=3, padding=1),
-            nn.BatchNorm2d(num_filters),
-            nn.ReLU(),
-            nn.MaxPool2d(kernel_size=2),
+            nn.ReLU()
+        )
+        self.res1 = ResidualBlock(num_filters)
+        self.pool1 = nn.MaxPool2d(kernel_size=2)
+        
+        self.conv2_block = nn.Sequential(
             nn.Conv2d(num_filters, num_filters * 2, kernel_size=3, padding=1),
             nn.BatchNorm2d(num_filters * 2),
-            nn.ReLU(),
-            nn.Conv2d(num_filters * 2, num_filters * 2, kernel_size=3, padding=1),
-            nn.BatchNorm2d(num_filters * 2),
-            nn.ReLU(),
-            nn.MaxPool2d(kernel_size=2),
+            nn.ReLU()
         )
+        self.res2 = ResidualBlock(num_filters * 2)
+        self.pool2 = nn.MaxPool2d(kernel_size=2)
+        
         flat_size = (num_filters * 2) * 7 * 7
         self.classifier = nn.Sequential(
             nn.Flatten(),
@@ -38,23 +54,28 @@ class EnhancedCNN(nn.Module):
             nn.Linear(flat_size, 256),
             nn.ReLU(),
             nn.Dropout(p=dropout),
-            nn.Linear(256, num_classes),
+            nn.Linear(256, num_classes)
         )
 
     def forward(self, x):
-        x = self.features(x)
+        x = self.stem(x)
+        x = self.res1(x)
+        x = self.pool1(x)
+        x = self.conv2_block(x)
+        x = self.res2(x)
+        x = self.pool2(x)
         return self.classifier(x)
 
 
 def build_model():
-    return EnhancedCNN()
+    return ResNetCNN()
 
 
 def run_training(model, train_loader, seed, epochs, device):
     torch.manual_seed(seed)
     optimizer = optim.AdamW(model.parameters(), lr=0.002, weight_decay=1e-4)
     scheduler = CosineAnnealingLR(optimizer, T_max=epochs)
-    loss_fn = nn.CrossEntropyLoss()
+    loss_fn = nn.CrossEntropyLoss(label_smoothing=0.1)
     steps = 0
     epochs_completed = 0
 
