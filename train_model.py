@@ -4,8 +4,8 @@ import torch
 from torch import nn
 from torch import optim
 
-BATCH_SIZE = 128
-NUM_FILTERS = 64
+BATCH_SIZE = 64
+NUM_FILTERS = 16
 DROPOUT = 0.0
 
 
@@ -49,7 +49,7 @@ def build_model():
 
 def run_training(model, train_loader, seed, epochs, device):
     """Train model using only train_loader for the requested number of epochs."""
-    optimizer = optim.AdamW(model.parameters(), lr=0.001)
+    optimizer = optim.Adam(model.parameters(), lr=0.001)
     loss_fn = nn.CrossEntropyLoss()
     steps = 0
     epochs_completed = 0

@@ -1,0 +1,5 @@
+torch
+torchvision
+google-genai
+matplotlib
+optuna
